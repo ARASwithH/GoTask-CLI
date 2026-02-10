@@ -15,6 +15,29 @@ type Task struct {
 	Status      Status
 }
 
+func (t *Task) String() string {
+	deadline := "No deadline"
+	if !t.Deadline.IsZero() {
+		deadline = t.Deadline.Format("2006-01-02 15:04")
+	}
+
+	dateAdded := "Unknown"
+	if !t.DateAdded.IsZero() {
+		dateAdded = t.DateAdded.Format("2006-01-02 15:04")
+	}
+
+	return fmt.Sprintf(
+		"ID: %s\nTitle: %s\nDescription: %s\nDeadline: %s\nDate Added: %s\nStatus: %s",
+		t.ID,
+		t.Title,
+		t.Description,
+		deadline,
+		dateAdded,
+		t.Status,
+	)
+}
+
+
 func NewTask(title, description string, deadline time.Time, status Status) *Task {
 
 	if title == "" {
