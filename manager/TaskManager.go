@@ -32,7 +32,6 @@ func (tm *TaskManager) DeleteTask(id string) error {
 	for i, t := range tm.tasks {
 		if t.ID == id {
 			tm.tasks = append(tm.tasks[:i], tm.tasks[i+1:]...)
-			fmt.Printf("Deleted Task: %s - %s\n", t.ID, t.Title)
 			return nil
 		}
 	} 
@@ -44,7 +43,8 @@ func (tm *TaskManager) ListTasks() {
 	fmt.Println("Current Tasks:")
 
 	for _, t := range tm.tasks {
-		fmt.Printf("- %s: %s (Deadline: %s, Status: %s)\n", t.ID, t.Title, t.Deadline.Format("2006-01-02"), t.Status)
+		fmt.Println(t)
+		fmt.Println("-----")
 	}
 
 }
@@ -63,7 +63,6 @@ func (tm *TaskManager) UpdateTaskStatus(id string, status task.Status) error {
 			default:
 				return fmt.Errorf("Invalid status")
 			}
-			fmt.Printf("Updated Task: %s - %s to Status: %s\n", t.ID, t.Title, t.Status)
 			return nil
 		}
 	}
@@ -76,7 +75,6 @@ func (tm *TaskManager) RenameTask(id, newTitle string) error {
 	for _, t := range tm.tasks {
 		if t.ID == id {
 			t.Rename(newTitle)
-			fmt.Printf("Renamed Task: %s to %s\n", id, newTitle)
 			return nil
 		}
 	}
@@ -89,7 +87,6 @@ func (tm *TaskManager) UpdateTaskDescription(id, newDescription string) error {
 	for _, t := range tm.tasks {
 		if t.ID == id {
 			t.UpdateDescription(newDescription)
-			fmt.Printf("Updated Description for Task: %s\n", id)
 			return nil
 		}
 	}
@@ -102,7 +99,6 @@ func (tm *TaskManager) UpdateTaskDeadline(id string, newDeadline time.Time) erro
 	for _, t := range tm.tasks {
 		if t.ID == id {
 			t.UpdateDeadline(newDeadline)
-			fmt.Printf("Updated Deadline for Task: %s\n", id)
 			return nil
 		}
 	}
