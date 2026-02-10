@@ -106,6 +106,10 @@ func (tm *TaskManager) UpdateTaskDeadline(id string, newDeadline time.Time) erro
 	return fmt.Errorf("Task with ID %s not found", id)
 }
 
+func (tm *TaskManager) GetAllTasks() []*task.Task {
+	return tm.tasks
+}
+
 func (tm *TaskManager) GetTaskByID(id string) (*task.Task, error) {
 	
 	for _, t := range tm.tasks {
@@ -151,7 +155,6 @@ func (tm *TaskManager) GetTasksByTitle(title string) []*task.Task {
 
 	return result
 }
-
 
 func (tm *TaskManager) GetOverdueTasks() []*task.Task {
 	var overdueTasks []*task.Task

@@ -36,6 +36,8 @@ func main() {
 		handleDelete(tm)
 	case "search":
 		handleSearch(tm)
+	case "status":
+		status(tm)
 	default:
 		printHelp()
 	}
@@ -48,16 +50,34 @@ func main() {
 func printHelp() {
 	fmt.Println(`GoTask CLI
 
-Commands:
-  add       Add a new task
-  list      List tasks
-  doing     Mark task as doing
-  done      Mark task as done
-  update    Update task details
-  search    Search tasks by title or ID
-  delete    Delete task
-  Use "gotask <command> -h" for more information about a command.`)
+	Commands:
+	status    Show task statistics
+	add       Add a new task
+	list      List tasks
+	doing     Mark task as doing
+	done      Mark task as done
+	update    Update task details
+	search    Search tasks by title or ID
+	delete    Delete task
+	Use "gotask <command> -h" for more information about a command.
+  `)
 }
+
+func status(tm *manager.TaskManager) {
+	fmt.Println("GoTask CLI - Version 1.0")
+	fmt.Printf("Current Time: %s\n", time.Now().Format("2006-01-02 15:04:05"))
+
+	total := len(tm.GetAllTasks())
+	todo := len(tm.GetTasksByStatus(task.Todo))
+	doing := len(tm.GetTasksByStatus(task.Doing))
+	done := len(tm.GetTasksByStatus(task.Done))
+
+	fmt.Printf("Total Tasks: %d\n", total)
+	fmt.Printf("Todo Tasks: %d\n", todo)
+	fmt.Printf("Doing Tasks: %d\n", doing)
+	fmt.Printf("Done Tasks: %d\n", done)
+
+	}
 
 func handleAdd(tm *manager.TaskManager) {
 	fs := flag.NewFlagSet("add", flag.ExitOnError)
